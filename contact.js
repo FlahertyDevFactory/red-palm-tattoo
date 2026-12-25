@@ -6,10 +6,6 @@
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (form.elements.access_key.value === "YOUR_ACCESS_KEY") {
-            status.textContent = "This form isn't connected yet, so your message was not sent.";
-            return;
-        }
         button.disabled = true;
         status.textContent = "Sending…";
         try {
