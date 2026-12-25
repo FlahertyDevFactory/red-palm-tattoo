@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <!-- This page holds a sign-in key, so it may only run its own script and talk to GitHub. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+    <title>Admin - Red Palm Tattoo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <header><h2>Site colors</h2></header>
+    <main>
+        <form id="sign-in" hidden>
+            <label for="key">Admin key</label>
+            <input type="password" id="key" autocomplete="current-password" required>
+            <button type="submit">Sign in</button>
+        </form>
+
+        <form id="editor" hidden>
+            <div class="color-row">
+                <label for="accent">Title and highlights</label>
+                <input type="color" id="accent">
+            </div>
+            <div class="color-row">
+                <label for="button">Buttons</label>
+                <input type="color" id="button">
+            </div>
+            <p id="warning"></p>
+            <iframe id="preview" src="index.html" title="Preview of the site"></iframe>
+            <button type="submit">Save</button>
+            <button type="button" id="sign-out" class="plain">Sign out</button>
+        </form>
+        <p id="status" role="status"></p>
+    </main>
+</body>
+</html>

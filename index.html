@@ -3,66 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional tattoo services with a gallery of our best work. Book an appointment online.">
-    <meta name="keywords" content="tattoo, body art, ink, professional tattoo, tattoo booking">
-    <meta name="author" content="Red Palm Tattoo">
+    <meta name="description" content="Red Palm Tattoo. Browse our tattoo work and get in touch to book an appointment.">
     <title>Red Palm Tattoo</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap" rel="stylesheet">
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            let slideIndex = 0;
-            const slideshowContainer = document.querySelector(".slideshow-container");
-            const maxPic = 3;
-            
-            for (let i = 1; i <= maxPic; i++) { // Assuming a max of 10 images
-                let div = document.createElement("div");
-                div.className = "slide fade";
-                let img = document.createElement("img");
-                img.src = `images/${i}.jpg`;
-                img.style.width = "100%";
-                img.alt = `Tattoo design ${i}`;
-                div.appendChild(img);
-                slideshowContainer.appendChild(div);
-            }
-
-            function showSlides() {
-                const changeMilliseconds = 5000 // Change image every 5 seconds
-                let slides = document.getElementsByClassName("slide");
-                for (let i = 0; i < slides.length; i++) {
-                    slides[i].style.display = "none";
-                }
-                slideIndex++;
-                if (slideIndex > slides.length) { slideIndex = 1; }
-                slides[slideIndex - 1].style.display = "block";
-                setTimeout(showSlides, changeMilliseconds); 
-            }
-            showSlides();
-        });
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="gallery.js" defer></script>
+    <script src="contact.js" defer></script>
 </head>
 <body>
     <header>
         <h1>Red Palm Tattoo</h1>
         <nav>
-            <ul>
-                <li><a href="index.html"><b>Gallery</b></a></li>
-                <li><a href="contact.html"><b>Contact</b></a></li>
-            </ul>
+            <a href="#gallery">Work</a>
+            <a href="#contact">Contact</a>
         </nav>
     </header>
-    
+
     <main>
-        <section id="gallery">
-            <h2>Our Artwork</h2>
-            <div class="slideshow-container"></div>
+        <section id="gallery" aria-label="Work">
+            <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Tattoo photos">
+                <div class="carousel-stage">
+                    <div class="carousel-track" tabindex="0" role="group" aria-label="Photos, use the arrow keys to browse"></div>
+                    <button type="button" class="carousel-arrow carousel-prev" aria-label="Previous photo">&#8249;</button>
+                    <button type="button" class="carousel-arrow carousel-next" aria-label="Next photo">&#8250;</button>
+                    <span class="carousel-counter"></span>
+                </div>
+                <p class="carousel-caption"></p>
+                <div class="carousel-thumbs"></div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <!-- Web3Forms access key: safe to be public, it can only send mail to the address it was created for. -->
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+                <input type="hidden" name="subject" value="New message from the Red Palm Tattoo website">
+                <input type="hidden" name="from_name" value="Red Palm Tattoo website">
+                <!-- Spam trap: hidden from people, bots tick it. -->
+                <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Send message</button>
+                <p id="form-status" role="status"></p>
+            </form>
         </section>
     </main>
-    
-    <footer>
-        <p>&copy; 2025 Red Palm Tattoo. All rights reserved.</p>
-    </footer>
+
+    <footer>&copy; Red Palm Tattoo</footer>
 </body>
 </html>
