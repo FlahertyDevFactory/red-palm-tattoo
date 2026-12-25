@@ -18,7 +18,8 @@
         <h1>Red Palm Tattoo</h1>
         <nav>
             <a href="#gallery">Work</a>
-            <a href="#contact">Contact</a>
+            <a href="#contact">Book</a>
+            <a href="https://www.instagram.com/red_palm_tattoo/" target="_blank" rel="noopener">Instagram</a>
         </nav>
     </header>
 
@@ -37,25 +38,52 @@
         </section>
 
         <section id="contact">
-            <h2>Contact</h2>
+            <h2>Book a tattoo</h2>
             <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                 <!-- Web3Forms access key: safe to be public, it can only send mail to the address it was created for. -->
                 <input type="hidden" name="access_key" value="3ce29188-d8a9-4562-a7bb-ab89b2ca1e0b">
-                <input type="hidden" name="subject" value="New message from the Red Palm Tattoo website">
+                <input type="hidden" name="subject" value="New tattoo request from redpalmtattoo.com">
                 <input type="hidden" name="from_name" value="Red Palm Tattoo website">
                 <!-- Spam trap: hidden from people, bots tick it. -->
                 <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" autocomplete="name" required>
+                <div class="field-pair">
+                    <div>
+                        <label for="first-name">First name</label>
+                        <input type="text" id="first-name" name="First name" autocomplete="given-name" required>
+                    </div>
+                    <div>
+                        <label for="last-name">Last name</label>
+                        <input type="text" id="last-name" name="Last name" autocomplete="family-name" required>
+                    </div>
+                </div>
 
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="Phone" autocomplete="tel" required>
+
+                <!-- Must stay named "email" so replies go to the customer. -->
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" autocomplete="email" required>
 
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="5" required></textarea>
+                <label for="style">Style</label>
+                <input type="text" id="style" name="Style" placeholder="Color, black &amp; gray, realism…" required>
 
-                <button type="submit">Send message</button>
+                <label for="size">Size</label>
+                <input type="text" id="size" name="Size" placeholder="As close as you can, e.g. 4 x 6 inches" required>
+
+                <label for="placement">Where on your body?</label>
+                <input type="text" id="placement" name="Placement" required>
+
+                <label for="idea">What would you like done?</label>
+                <textarea id="idea" name="Idea" rows="5" required></textarea>
+
+                <label for="references">Links to reference pictures (optional)</label>
+                <textarea id="references" name="Reference links" rows="2"></textarea>
+
+                <label for="availability">Next available, or a day that suits you best?</label>
+                <input type="text" id="availability" name="Availability" required>
+
+                <button type="submit">Send request</button>
                 <p id="form-status" role="status"></p>
             </form>
         </section>

@@ -199,8 +199,14 @@ label {
     margin-bottom: 6px;
     color: #ccc;
 }
+.field-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
 form input,
 textarea {
+    width: 100%;
     margin-bottom: 20px;
     padding: 12px;
     border: 1px solid #666;
@@ -215,6 +221,9 @@ textarea {
 form button {
     padding: 14px;
     font-weight: 600;
+}
+::placeholder {
+    color: #999;
 }
 .trap {
     display: none;

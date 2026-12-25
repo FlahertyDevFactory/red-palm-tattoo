@@ -1,5 +1,6 @@
 // Photo carousel. Photos come from gallery.json, newest first:
-//   { "src": "images/x.jpg", "alt": "description", "caption": "optional", "link": "optional Instagram post URL" }
+//   { "src": "images/x.jpg", "alt": "description", "caption": "optional", "link": "optional Instagram post URL",
+//     "thumb": "optional small version" }
 (async function () {
     const AUTOPLAY_MS = 5000;
     const root = document.querySelector(".carousel");
@@ -39,7 +40,7 @@
         thumb.setAttribute("aria-label", `Show photo ${i + 1}`);
         const thumbImg = document.createElement("img");
         thumbImg.loading = "lazy";
-        thumbImg.src = photo.src;
+        thumbImg.src = photo.thumb || photo.src;
         thumbImg.alt = "";
         thumb.append(thumbImg);
         thumb.addEventListener("click", () => { stopAutoplay(); goTo(i); });

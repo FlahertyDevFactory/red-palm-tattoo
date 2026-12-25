@@ -17,10 +17,10 @@
             const result = await response.json();
             if (!response.ok || !result.success) throw new Error(result.message || `HTTP ${response.status}`);
             form.reset();
-            status.textContent = "Thanks! Your message was sent.";
+            status.textContent = "Thanks! Your request was sent.";
         } catch (error) {
             console.error("Contact form failed", error);
-            status.textContent = "Sorry, your message didn't send. Please try again.";
+            status.textContent = "Sorry, your request didn't send. Please try again.";
         } finally {
             button.disabled = false;
         }
